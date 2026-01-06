@@ -1,0 +1,113 @@
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+}
+
+.logoSearchContainer {
+  display: flex;
+  gap: 40px;
+  position: relative;
+}
+
+.searchContainer {
+  display: flex;
+  position: absolute;
+  left: 160px;
+  top: 0;
+}
+
+#searchEvents,
+#searchByCity {
+  border: 1px solid #d9d9d9;
+  width: 20vw;
+  font-size: 16px;
+  font-weight: 400;
+  outline: none;
+}
+
+#searchEvents {
+  border-radius: 8px 0 0 8px;
+  padding-left: 40px;
+  background: url('/assets/icons/SVG.png') no-repeat 10px center;
+}
+
+#searchByCity {
+  padding-left: 17px;
+}
+
+.searchIcon {
+  background-color: #f65858;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+.langSingupContainer {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  padding-right: 50px;
+  font-size: 14px;
+  line-height: 40px;
+  font-weight: 500;
+}
+
+.login,
+.singup,
+.changeLanguage {
+  cursor: pointer;
+}
+
+.login {
+  background-color: transparent;
+  border: none;
+}
+
+.singup {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  background-color: #00798a;
+}
+
+.logo {
+  cursor: pointer;
+}
+
+@media screen and (max-width: 800px) {
+  #searchByCity {
+    display: none;
+  }
+  .searchContainer {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-top: 16px;
+  }
+  #searchEvents {
+    width: 70vw;
+  }
+  .langSingupContainer {
+    padding-right: 7px;
+  }
+}
