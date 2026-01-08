@@ -11,44 +11,53 @@
   box-sizing: border-box;
   font-family: 'Roboto', sans-serif;
 }
+
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Navbar */
 .navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   padding: 11px 0;
+  background-color: #ffffff;
 }
-
 .logoSearchContainer {
   display: flex;
   gap: 40px;
   position: relative;
 }
-
 .searchContainer {
   display: flex;
   position: absolute;
   left: 160px;
   top: 0;
+  background-color: #ffffff;
 }
-
 #searchEvents,
 #searchByCity {
   border: 1px solid #d9d9d9;
-  width: 20vw;
+  width: 17vw;
   font-size: 16px;
   font-weight: 400;
   outline: none;
 }
-
 #searchEvents {
   border-radius: 8px 0 0 8px;
   padding-left: 40px;
   background: url('/assets/icons/SVG.png') no-repeat 10px center;
 }
-
 #searchByCity {
   padding-left: 17px;
 }
-
 .searchIcon {
   background-color: #f65858;
   width: 42px;
@@ -59,7 +68,6 @@
   border-radius: 0 8px 8px 0;
   cursor: pointer;
 }
-
 .langSingupContainer {
   display: flex;
   gap: 20px;
@@ -70,18 +78,54 @@
   line-height: 40px;
   font-weight: 500;
 }
-
 .login,
 .singup,
 .changeLanguage {
   cursor: pointer;
 }
-
 .login {
   background-color: transparent;
   border: none;
 }
+.logo {
+  cursor: pointer;
+}
+.logoSearchContainer > a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
+/* Join Meetup */
+.joinMeetup {
+  width: 80%;
+  padding-top: 140px;
+  display: flex;
+  gap: 97px;
+  position: relative;
+}
+
+.joinMeetUpText {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.joinMeetUpText > h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 52px;
+}
+
+.joinMeetUpText > p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  margin-bottom: 24px;
+}
+
+.joinMeetUpText > button,
 .singup {
   padding: 11px 16px;
   border: none;
@@ -90,8 +134,222 @@
   background-color: #00798a;
 }
 
-.logo {
+.joinMeetUpText > button {
+  position: absolute;
   cursor: pointer;
+  top: 100%;
+  left: 0;
+  width: 125px;
+}
+
+/* grid events */
+.gridHeader {
+  display: flex;
+  margin-top: 90px;
+  justify-content: space-between;
+  width: 80%;
+  margin-bottom: 24px;
+}
+
+.eventLocation {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.eventLocation > h3,
+.uncomingEventsHeader > h3,
+.topCategoriesHeader {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.seeAllBtn {
+  color: #00798a;
+}
+
+.cityContainer {
+  display: flex;
+  gap: 23px;
+  background-color: rgba(151, 202, 209, 0.12);
+  color: #00798a;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.grid {
+  width: 80%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+.grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eventTitle {
+  margin-bottom: 18px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.grid > div > span {
+  margin-bottom: 18px;
+  color: #707070;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.grid > div > div > span {
+  margin-bottom: 18px;
+  color: #212121;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: -0.35px;
+}
+
+.eventStatus {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+  color: #212121;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+/* Uncoming Events */
+.uncomingEventsHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  width: 80%;
+}
+
+/* signupContainer */
+
+.signupContainer {
+  width: 80%;
+  background-color: rgba(151, 202, 209, 0.08);
+  display: flex;
+  gap: 131px;
+  padding: 36px 59px;
+  border-radius: 8px;
+  margin-bottom: 64px;
+}
+
+.signupContainerText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signupContainerText > h3 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+}
+
+.signupContainerText > p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.signupBtn {
+  width: 192px;
+  border-radius: 8px;
+  background-color: #e32359;
+  border: none;
+  color: #ffffff;
+  padding: 8px 66px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+/* Top Categories */
+
+.topCategories {
+  width: 80%;
+}
+
+.topCategoriesHeader {
+  margin-bottom: 24px;
+}
+
+.categoriesList {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+.categoriesList > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border-radius: 8px;
+  background-color: rgba(151, 202, 209, 0.08);
+  padding: 16px 27px;
+  width: 150px;
+  height: 112px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+@media (max-width: 1300px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1040px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .grid > div {
+    display: flex;
+    flex-direction: row;
+  }
+  .grid > div > img {
+    width: 97px;
+    height: 64px;
+  }
+  .joinMeetup {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .joinMeetUpText {
+    width: 100%;
+    width: 100%;
+  }
+
+  .joinMeetUpText > button {
+    top: 100%;
+    margin-top: 24px;
+  }
+  .joinMeetUpPic {
+    margin-bottom: 112px;
+    width: 215px;
+    height: 152px;
+  }
 }
 
 @media screen and (max-width: 800px) {
@@ -109,5 +367,16 @@
   }
   .langSingupContainer {
     padding-right: 7px;
+  }
+  .joinMeetUpText > h1 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 30.5px;
+  }
+
+  .joinMeetUpText > p {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 24px;
   }
 }
