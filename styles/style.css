@@ -514,6 +514,104 @@
   gap: 40px;
 }
 
+/* Filter */
+.contentFilter {
+  margin-top: 133px;
+  margin-bottom: 101px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.eventFilter {
+  width: 80%;
+}
+
+.eventFilter {
+  display: flex;
+  justify-content: space-between;
+}
+
+.eventFilterText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.eventFilterText > h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+}
+
+.eventFilterText > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spanEvents {
+  border-bottom: 4px solid #00798a;
+  color: #00798a;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  width: 100%;
+  max-width: 63px;
+}
+
+.eventFilterText select {
+  background-color: #f6f7f8;
+  padding: 16px;
+  border-radius: 40px;
+  border: none;
+}
+
+.filteredEvents {
+  display: flex;
+  flex-direction: column;
+}
+
+.eventByFilter {
+  border-top: 1px solid #d9d9d9;
+  display: flex;
+  padding: 16px 0;
+  gap: 12px;
+}
+.eventByFilterText {
+  display: flex;
+  flex-direction: column;
+  gap: 8spx;
+}
+
+.eventByFilter > img {
+  width: 159px;
+  height: 90px;
+}
+
+.eventByFilterDate {
+  color: #7c6f50;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.35px;
+}
+
+.eventByFilterTitle {
+  color: #212121;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.eventByFilterCategoryDistance {
+  color: #707070;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
 @media (max-width: 1300px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);

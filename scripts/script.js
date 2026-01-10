@@ -3,6 +3,13 @@ const upcomingEvents = document.querySelector('#griduncomingEvents');
 const categoriesList = document.querySelector('.categoriesList');
 const citiesList = document.querySelector('.citiesList');
 
+const map = tt.map({
+  key: 'D4GyhhA9Yd9mUz8G1lpJf0qWQUmBIsje',
+  container: 'map',
+  center: [-74.006, 40.7128],
+  zoom: 12,
+});
+
 const eventsStore = [
   {
     title: 'INFJ Personality Type - Coffee Shop Meet & Greet',
@@ -85,6 +92,9 @@ const categoriesStore = [
   { name: 'Art and Culture', icon: '../assets/icons/art_and_culture.svg' },
   { name: 'Games', icon: '../assets/icons/games.svg' },
 ];
+const distance = [];
+
+const typesStore = ['offline', 'online'];
 
 const cities = [
   { name: 'New York', image: '../assets/images/new_york.png' },
@@ -174,3 +184,19 @@ window.addEventListener('load', () => {
   renderCategories();
   renderCitiesList();
 });
+
+// <option value="">Any date</option>
+//                 <option value="today">Today</option>
+//                 <option value="week">This week</option>
+//                 <option value="month">This month</option>
+
+//  <div class="eventByFilter">
+//               <img src="../assets/images/second_article.png" alt="" />
+//               <div class="eventByFilterText">
+//                 <span class="eventByFilterDate">Wed, Mar 13 · 11:30 PM UTC</span>
+//                 <span class="eventByFilterTitle"
+//                   >All Nations - Manhattan Missions Church Bible Study</span
+//                 >
+//                 <span class="eventByFilterCategoryDistance">Hobbies and Passions (5 km)</span>
+//               </div>
+//             </div>
