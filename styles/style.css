@@ -24,7 +24,7 @@
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   padding: 11px 0;
@@ -38,7 +38,7 @@
 .searchContainer {
   display: flex;
   position: absolute;
-  left: 160px;
+  left: 158px;
   top: 0;
   background-color: #ffffff;
 }
@@ -46,7 +46,7 @@
 #searchByCity {
   border: 1px solid #d9d9d9;
   width: 17vw;
-  font-size: 16px;
+  font-size: clamp(13px, 1vw, 16px);
   font-weight: 400;
   outline: none;
 }
@@ -74,14 +74,13 @@
   justify-content: center;
   align-items: center;
   padding-right: 50px;
-  font-size: 14px;
-  line-height: 40px;
-  font-weight: 500;
 }
 .login,
 .singup,
 .changeLanguage {
   cursor: pointer;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500;
 }
 .login {
   background-color: transparent;
@@ -104,42 +103,45 @@
   gap: 97px;
   position: relative;
 }
-
 .joinMeetUpText {
   width: 50%;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-
 .joinMeetUpText > h1 {
-  font-size: 42px;
+  font-size: clamp(39px, 1vw, 42px);
   font-weight: 700;
   line-height: 52px;
 }
-
 .joinMeetUpText > p {
-  font-size: 16px;
+  font-size: clamp(13px, 1vw, 16px);
   font-weight: 400;
   line-height: 24px;
   margin-bottom: 24px;
 }
-
 .joinMeetUpText > button,
 .singup {
-  padding: 11px 16px;
+  padding: 10px 16px;
   border: none;
   border-radius: 8px;
   color: #ffffff;
   background-color: #00798a;
 }
-
 .joinMeetUpText > button {
   position: absolute;
   cursor: pointer;
   top: 100%;
   left: 0;
-  width: 125px;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.joinMeetUpPic img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* grid events */
@@ -150,25 +152,23 @@
   width: 80%;
   margin-bottom: 24px;
 }
-
 .eventLocation {
   display: flex;
   align-items: center;
   gap: 18px;
 }
-
 .eventLocation > h3,
 .uncomingEventsHeader > h3,
-.topCategoriesHeader {
+.topCategoriesHeader,
+.popularCitiesText > h3,
+.howMeetupWorksHeader {
   font-size: 28px;
   line-height: 36px;
   font-weight: 600;
 }
-
 .seeAllBtn {
   color: #00798a;
 }
-
 .cityContainer {
   display: flex;
   gap: 23px;
@@ -180,28 +180,25 @@
   line-height: 24px;
   font-weight: 600;
 }
-
 .grid {
   width: 80%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  /* grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); */
   gap: 36px;
   margin-bottom: 40px;
 }
-
 .grid > div {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
 .eventTitle {
   margin-bottom: 18px;
   font-size: 20px;
   line-height: 24px;
   font-weight: 600;
 }
-
 .grid > div > span {
   margin-bottom: 18px;
   color: #707070;
@@ -209,7 +206,6 @@
   line-height: 20px;
   font-weight: 500;
 }
-
 .grid > div > div > span {
   margin-bottom: 18px;
   color: #212121;
@@ -218,7 +214,6 @@
   font-weight: 400;
   letter-spacing: -0.35px;
 }
-
 .eventStatus {
   display: flex;
   gap: 16px;
@@ -237,35 +232,32 @@
 }
 
 /* signupContainer */
-
 .signupContainer {
   width: 80%;
   background-color: rgba(151, 202, 209, 0.08);
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 131px;
-  padding: 36px 59px;
+  padding: 20px 56px;
   border-radius: 8px;
   margin-bottom: 64px;
 }
-
 .signupContainerText {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
-
 .signupContainerText > h3 {
   font-size: 28px;
   font-weight: 600;
   line-height: 36px;
 }
-
 .signupContainerText > p {
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
 }
-
 .signupBtn {
   width: 192px;
   border-radius: 8px;
@@ -279,22 +271,18 @@
 }
 
 /* Top Categories */
-
 .topCategories {
   width: 80%;
 }
-
 .topCategoriesHeader {
   margin-bottom: 24px;
 }
-
 .categoriesList {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
   margin-bottom: 64px;
 }
-
 .categoriesList > div {
   display: flex;
   flex-direction: column;
@@ -310,6 +298,220 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
+}
+
+/* Popular cities */
+.popularCities {
+  width: 80%;
+  margin-bottom: 64px;
+}
+.popularCitiesText,
+.FriendshipsMeetupText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.popularCitiesText > h3,
+.FriendshipsMeetupText > h3 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+.popularCitiesText > p,
+.FriendshipsMeetupText > p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #707070;
+}
+.citiesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 41px;
+}
+.citiesList > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+.citiesList > div > img {
+  width: 205px;
+  height: 205px;
+}
+.citiesList > div > p {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+/* How Meetup Works */
+.howMeetupWorks {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 64px;
+}
+.howMeetupWorksHeader {
+  margin-bottom: 24px;
+}
+.howMeetupWorksText {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+.MeetupDescription {
+  display: flex;
+  gap: 24px;
+  padding: 24px 24px;
+  border-radius: 8px;
+  background-color: rgba(151, 202, 209, 0.08);
+  width: 50%;
+}
+.MeetupDescription > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 60%;
+}
+.MeetupDescription > div > h4 {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.MeetupDescription > div > p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.MeetupDescription > div > span {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #00798a;
+}
+
+/* Friendships are made on Meetup */
+.FriendshipsMeetup {
+  width: 80%;
+  margin-bottom: 64px;
+}
+.FriendshipsMeetupArticles {
+  display: flex;
+  gap: 32px;
+}
+.FriendshipsMeetupArticles > div {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.FriendshipsMeetupArticles > div > h4 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.FriendshipsMeetupArticles > div > p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #707070;
+}
+.FriendshipsMeetupArticles > div > span {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #00798a;
+}
+
+/* Footer */
+.footerContent {
+  width: 80%;
+  padding: 24px 0 40px 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #212121;
+}
+.getStartedHeader {
+  display: flex;
+  align-items: center;
+  gap: 37px;
+  color: #f6f7f8;
+  padding-bottom: 25px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #707070;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.getStartedHeader button {
+  border: 2px solid #ffffff;
+  padding: 10px 14px;
+  background-color: transparent;
+  color: #f6f7f8;
+  border-radius: 6px;
+}
+.colums {
+  display: flex;
+  /* gap: calc(34px, 1vw, 252px); */
+  gap: 25%;
+  margin-bottom: 28px;
+}
+.columOne,
+.columTwo,
+.columThree {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+:is(.columOne, .columTwo, .columThree) > .head {
+  color: #f6f7f8;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+:is(.columOne, .columTwo, .columThree) > span {
+  color: #c5c4c4;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.links {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+.links > div {
+  display: flex;
+  gap: 32px;
+}
+.socialnetworks {
+  width: 30px;
+  height: 30px;
+}
+.followUs {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #f6f7f8;
+}
+.foot {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #c5c4c4;
+  display: flex;
+  gap: 40px;
 }
 
 @media (max-width: 1300px) {
@@ -338,7 +540,6 @@
 
   .joinMeetUpText {
     width: 100%;
-    width: 100%;
   }
 
   .joinMeetUpText > button {
@@ -346,9 +547,8 @@
     margin-top: 24px;
   }
   .joinMeetUpPic {
-    margin-bottom: 112px;
-    width: 215px;
-    height: 152px;
+    margin-bottom: 24px;
+    margin: 0 auto;
   }
 }
 
@@ -358,12 +558,12 @@
   }
   .searchContainer {
     position: absolute;
-    left: 50%;
+    left: 20%;
     top: 100%;
     margin-top: 16px;
   }
   #searchEvents {
-    width: 70vw;
+    width: 80vw;
   }
   .langSingupContainer {
     padding-right: 7px;
@@ -380,3 +580,42 @@
     line-height: 24px;
   }
 }
+
+/* @media (max-width: 600px) {
+  .navInner {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .logoSearchContainer {
+    width: 100%;
+    justify-content: center;
+  }
+  .langSingupContainer {
+    padding-right: 0;
+    margin-top: 8px;
+  }
+  .searchContainer {
+    position: static;
+    left: auto;
+    top: auto;
+    margin-top: 8px;
+  }
+  #searchEvents {
+    width: 85vw;
+  }
+  .contentContainer > * {
+    width: min(100%, 95%);
+  }
+  .joinMeetup {
+    padding-top: 120px;
+    gap: 12px;
+  }
+  .joinMeetUpText > h1 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .joinMeetUpText > p {
+    font-size: 14px;
+  }
+} */

@@ -1,6 +1,7 @@
 const gridContainer = document.querySelector('#gridNearEvents');
 const upcomingEvents = document.querySelector('#griduncomingEvents');
 const categoriesList = document.querySelector('.categoriesList');
+const citiesList = document.querySelector('.citiesList');
 
 const eventsStore = [
   {
@@ -85,6 +86,14 @@ const categoriesStore = [
   { name: 'Games', icon: '../assets/icons/games.svg' },
 ];
 
+const cities = [
+  { name: 'New York', image: '../assets/images/new_york.png' },
+  { name: 'San Francisco', image: '../assets/images/san_francisco.png' },
+  { name: 'Chicago', image: '../assets/images/chicago.png' },
+  { name: 'Nashville', image: '../assets/images/nashville.png' },
+  { name: 'Miami', image: '../assets/images/miami.png' },
+];
+
 function formatDate(date) {
   const weekday = date
     .toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/Los_Angeles' })
@@ -125,6 +134,16 @@ function renderEvents(event, parentContainer) {
   parentContainer.append(div);
 }
 
+function renderCitiesList() {
+  cities.forEach((city) => {
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <img src="${city.image}" alt="eventPic" />
+    <p>${city.name}</p>`;
+    citiesList.append(div);
+  });
+}
+
 function renderCategories(categories) {
   categoriesStore.forEach((category) => {
     const div = document.createElement('div');
@@ -153,4 +172,5 @@ window.addEventListener('load', () => {
   renderEventsNearby();
   renderUpcomingEvents();
   renderCategories();
+  renderCitiesList();
 });
