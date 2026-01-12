@@ -571,6 +571,7 @@
 .filteredEvents {
   display: flex;
   flex-direction: column;
+  width: 70%;
 }
 
 .eventByFilter {
@@ -610,6 +611,30 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
+}
+
+.apiMapHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apiMap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.apiMapHeader > span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.apiMapHeader > h1 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 @media (max-width: 1300px) {
