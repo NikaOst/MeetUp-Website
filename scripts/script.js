@@ -115,21 +115,27 @@ function renderEvents(event, parentContainer) {
   const div = document.createElement('div');
   div.innerHTML = `
       <img src="../assets/images/Link.png" alt="eventPic" />
-    <h3 class="eventTitle">${event.title}</h3>
-    <span>${event.category} (${event.distance} km)</span>
+      <div class='textGridContent'>
+         <h3 class="eventTitle">${event.title}</h3>
+        <span class='gridTextContentCategory'>${event.category} (${event.distance} km)</span>
     <div>
       <i class="fa-regular fa-calendar"></i>
-      <span>${formatDate(event.date)}</span>
+      <span class='gridTextContentDate'>${formatDate(event.date)}</span>
     </div>
     <div class="eventStatus">
-      <div>
+${
+  event.attendees
+    ? `<div class='eventStatusAttendees'>
         <i class="fa-regular fa-circle-check"></i> <span> ${event.attendees} going</span>
-      </div>
-      <div>
+      </div>`
+    : ''
+}
+      <div class='eventStatusPrice'>
         <i class="fa-solid fa-ticket"></i>
         <span> Free</span>
       </div>
     </div>
+      </div>
       `;
   parentContainer.append(div);
 }
