@@ -115,6 +115,11 @@ function renderEvents(event, parentContainer) {
   const div = document.createElement('div');
   div.innerHTML = `
       <img src="../assets/images/Link.png" alt="eventPic" />
+      ${
+        event.type === 'online'
+          ? `<img class="onlineEvent" src="../assets/icons/typeEvent.svg" alt="typeEvent" />`
+          : ''
+      }
       <div class='textGridContent'>
          <h3 class="eventTitle">${event.title}</h3>
         <span class='gridTextContentCategory'>${event.category} (${event.distance} km)</span>
@@ -150,7 +155,7 @@ function renderCitiesList() {
   });
 }
 
-function renderCategories(categories) {
+function renderCategories() {
   categoriesStore.forEach((category) => {
     const div = document.createElement('div');
     div.innerHTML = `

@@ -207,6 +207,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  position: relative;
 }
 .eventTitle {
   margin-bottom: 12px;
@@ -237,6 +238,11 @@
   color: #212121;
   line-height: 24px;
   font-weight: 400;
+}
+.onlineEvent {
+  position: absolute;
+  top: 5px;
+  left: 10px;
 }
 
 /* Uncoming Events */
@@ -567,6 +573,9 @@
 .eventFilter {
   width: 80%;
 }
+.eventFilterContent {
+  width: 50%;
+}
 .eventFilter {
   display: flex;
   justify-content: space-between;
@@ -606,7 +615,6 @@
 .filteredEvents {
   display: flex;
   flex-direction: column;
-  width: 80%;
   gap: 38px;
 }
 .eventByFilter {
@@ -614,6 +622,7 @@
   display: flex;
   padding: 16px 0;
   gap: 12px;
+  position: relative;
 }
 .eventByFilterText {
   display: flex;
@@ -669,6 +678,20 @@
   overflow-x: scroll;
   gap: 20px;
   padding-bottom: 10px;
+}
+.onlineFilteredEvent {
+  position: absolute;
+  top: 20px;
+  left: 5px;
+  background-color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: #707070;
+  font-size: 8px;
+  line-height: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
 }
 
 @media (max-width: 1300px) {

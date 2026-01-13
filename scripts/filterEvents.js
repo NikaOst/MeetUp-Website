@@ -187,6 +187,11 @@ function renderEvents(events) {
     div.classList.add('eventByFilter');
     div.innerHTML = `
       <img src="../assets/images/second_article.png" alt="" />
+       ${
+         event.type === 'online'
+           ? `<div class='onlineFilteredEvent'><i class="fa-solid fa-video" style="color: #707070;"></i><span>Online Event</span></div>`
+           : ''
+       }
               <div class="eventByFilterText">
                 <span class="eventByFilterDate">${formatDate(event.date)}</span>
                 <span class="eventByFilterTitle"
