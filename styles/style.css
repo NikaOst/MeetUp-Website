@@ -1,8 +1,45 @@
+/* шрифты */
 @font-face {
   font-family: 'Roboto';
-  src: url('./assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf') format('truetype');
+  src: url('../assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf') format('truetype');
   font-weight: 100 900;
   font-stretch: 75% 125%;
+}
+
+/* глобальные переменные для цветов */
+:root {
+  --color-dark-green: #00798a;
+  --color-orange: #f65858;
+  --color-red: #e32359;
+  --color-gray: #707070;
+  --color-dark: #212121;
+  --color-light-gray: #d9d9d9;
+  --color-text-light: #c5c4c4;
+  --color-white: #ffffff;
+  --color-bg-light-opac-08: rgba(151, 202, 209, 0.08);
+  --color-bg-light-opac-12: rgba(151, 202, 209, 0.12);
+  --color-braun: #7c6f50;
+  --color-bg-gray: #f6f7f8;
+}
+
+.logo,
+.seeAllBtn,
+.eventTitle,
+.searchIcon,
+.login,
+.singup,
+.changeLanguage,
+.joinMeetUpText > button,
+.signupBtn,
+.citiesList > div > img,
+.socialnetworks,
+.storeLink,
+.foot span,
+.MeetupDescription > div > span,
+.FriendshipsMeetupArticles > div > span,
+.getStartedHeader button,
+:is(.columOne, .columTwo, .columThree) > span {
+  cursor: pointer;
 }
 
 * {
@@ -19,6 +56,7 @@
   align-items: center;
 }
 
+/* запрещает скроллбар по х */
 .contentContainer,
 .contentFilter {
   overflow-x: hidden;
@@ -33,7 +71,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0.6875rem 0;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 .logoSearchContainer {
   display: flex;
@@ -45,11 +83,11 @@
   position: absolute;
   left: 9.875rem;
   top: 0;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 #searchEvents,
 #searchByCity {
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--color-light-gray);
   width: 17vw;
   font-size: clamp(13px, 1vw, 16px);
   font-weight: 400;
@@ -58,20 +96,19 @@
 #searchEvents {
   border-radius: 0.5rem 0 0 0.5rem;
   padding-left: 2.5rem;
-  background: url('/assets/icons/SVG.png') no-repeat 0.625rem center;
+  background: url('/assets/icons/search_tool.svg') no-repeat 0.625rem center;
 }
 #searchByCity {
   padding-left: 1.0625rem;
 }
 .searchIcon {
-  background-color: #f65858;
+  background-color: var(--color-orange);
   width: 2.625rem;
   height: 2.625rem;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 0 0.5rem 0.5rem 0;
-  cursor: pointer;
 }
 .langSingupContainer {
   display: flex;
@@ -83,16 +120,12 @@
 .login,
 .singup,
 .changeLanguage {
-  cursor: pointer;
   font-size: clamp(11px, 1vw, 14px);
   font-weight: 500;
 }
 .login {
   background-color: transparent;
   border: none;
-}
-.logo {
-  cursor: pointer;
 }
 .logoSearchContainer > a {
   display: flex;
@@ -130,12 +163,11 @@
   padding: 0.625rem 1rem;
   border: none;
   border-radius: 0.5rem;
-  color: #ffffff;
-  background-color: #00798a;
+  color: var(--color-white);
+  background-color: var(--color-dark-green);
 }
 .joinMeetUpText > button {
   position: absolute;
-  cursor: pointer;
   top: 100%;
   left: 0;
   font-size: clamp(13px, 1vw, 16px);
@@ -172,16 +204,15 @@
   font-weight: 600;
 }
 .seeAllBtn {
-  color: #00798a;
+  color: var(--color-dark-green);
   display: flex;
   align-items: center;
-  cursor: pointer;
 }
 .cityContainer {
   display: flex;
   gap: 1.4375rem;
-  background-color: rgba(151, 202, 209, 0.12);
-  color: #00798a;
+  background-color: var(--color-bg-light-opac-12);
+  color: var(--color-dark-green);
   border-radius: 0.5rem;
   padding: 0.6875rem 0.75rem;
   font-size: 20px;
@@ -195,15 +226,16 @@
   gap: 2.25rem;
   margin-bottom: 2.5rem;
 }
+/* не позволяет гриду растягиваться за свои пределы */
 .grid > * {
   min-width: 0;
 }
-.grid > div > div {
+.textGridContent {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
-.grid > div {
+.AllEvent {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -214,18 +246,17 @@
   font-size: 20px;
   line-height: 24px;
   font-weight: 600;
-  cursor: pointer;
 }
 .gridTextContentCategory {
   margin-bottom: 12px;
-  color: #707070;
+  color: var(--color-gray);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
 }
 .gridTextContentDate {
   margin-bottom: 18px;
-  color: #212121;
+  color: var(--color-dark);
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
@@ -235,14 +266,9 @@
   display: flex;
   gap: 16px;
   font-size: 16px;
-  color: #212121;
+  color: var(--color-dark);
   line-height: 24px;
   font-weight: 400;
-}
-.onlineEvent {
-  position: absolute;
-  top: 5px;
-  left: 10px;
 }
 
 /* Uncoming Events */
@@ -256,7 +282,7 @@
 /* signupContainer */
 .signupContainer {
   width: 80%;
-  background-color: rgba(151, 202, 209, 0.08);
+  background-color: var(--color-bg-light-opac-08);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -297,19 +323,22 @@
   width: 100%;
   max-width: 12rem;
   border-radius: 0.5rem;
-  background-color: #e32359;
+  background-color: var(--color-red);
   border: none;
-  color: #ffffff;
+  color: var(--color-white);
   padding: 0.5rem 4.125rem;
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
-  cursor: pointer;
 }
 
 /* Top Categories */
-.topCategories {
+.topCategories,
+.popularCities,
+.howMeetupWorks,
+.FriendshipsMeetup {
   width: 80%;
+  margin-bottom: 4rem;
 }
 .topCategoriesHeader {
   margin-bottom: 1.5rem;
@@ -328,7 +357,7 @@
   text-align: center;
   gap: 0.625rem;
   border-radius: 0.5rem;
-  background-color: rgba(151, 202, 209, 0.08);
+  background-color: var(--color-bg-light-opac-08);
   padding: 1rem 1.6875rem;
   width: 9.375rem;
   height: 7rem;
@@ -338,10 +367,6 @@
 }
 
 /* Popular cities */
-.popularCities {
-  width: 80%;
-  margin-bottom: 4rem;
-}
 .popularCitiesText,
 .FriendshipsMeetupText {
   display: flex;
@@ -360,7 +385,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
-  color: #707070;
+  color: var(--color-gray);
 }
 .citiesList {
   display: flex;
@@ -377,7 +402,6 @@
 .citiesList > div > img {
   width: 12.8125rem;
   height: 12.8125rem;
-  cursor: pointer;
 }
 .citiesList > div > p {
   font-size: 20px;
@@ -387,10 +411,8 @@
 
 /* How Meetup Works */
 .howMeetupWorks {
-  width: 80%;
   display: flex;
   flex-direction: column;
-  margin-bottom: 4rem;
 }
 .howMeetupWorksHeader {
   margin-bottom: 1.5rem;
@@ -405,7 +427,7 @@
   gap: 1.5rem;
   padding: 1.5rem;
   border-radius: 0.5rem;
-  background-color: rgba(151, 202, 209, 0.08);
+  background-color: var(--color-bg-light-opac-08);
   width: 50%;
 }
 .MeetupDescription > div {
@@ -428,15 +450,10 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
-  color: #00798a;
-  cursor: pointer;
+  color: var(--color-dark-green);
 }
 
 /* Friendships are made on Meetup */
-.FriendshipsMeetup {
-  width: 80%;
-  margin-bottom: 4rem;
-}
 .FriendshipsMeetupArticles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
@@ -456,14 +473,13 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
-  color: #707070;
+  color: var(--color-gray);
 }
 .FriendshipsMeetupArticles > div > span {
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
-  color: #00798a;
-  cursor: pointer;
+  color: var(--color-dark-green);
 }
 
 /* Footer */
@@ -478,7 +494,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #212121;
+  background-color: var(--color-dark);
 }
 .getStartedHeader {
   display: flex;
@@ -493,12 +509,11 @@
   font-weight: 600;
 }
 .getStartedHeader button {
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-white);
   padding: 0.625rem 0.875rem;
   background-color: transparent;
   color: #f6f7f8;
   border-radius: 6px;
-  cursor: pointer;
 }
 .colums {
   display: flex;
@@ -519,11 +534,10 @@
   font-weight: 400;
 }
 :is(.columOne, .columTwo, .columThree) > span {
-  color: #c5c4c4;
+  color: var(--color-text-light);
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  cursor: pointer;
 }
 .links {
   display: flex;
@@ -538,10 +552,6 @@
 .socialnetworks {
   width: 1.875rem;
   height: 1.875rem;
-  cursor: pointer;
-}
-.storeLink {
-  cursor: pointer;
 }
 .followUs {
   margin-bottom: 0.75rem;
@@ -554,37 +564,32 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
-  color: #c5c4c4;
+  color: var(--color-text-light);
   display: flex;
   gap: 2.5rem;
-}
-.foot span {
-  cursor: pointer;
 }
 
 /* Filter */
 .contentFilter {
-  margin-top: 133px;
-  margin-bottom: 101px;
+  margin-top: 8.3125rem;
+  margin-bottom: 6.3125rem;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 .eventFilter {
   width: 80%;
+  display: flex;
+  justify-content: space-between;
 }
 .eventFilterContent {
   width: 50%;
 }
-.eventFilter {
-  display: flex;
-  justify-content: space-between;
-}
 .eventFilterText {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 56px;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
 }
 .eventFilterText > h1 {
   font-size: 28px;
@@ -594,11 +599,11 @@
 .eventFilterText > div {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 .spanEvents {
-  border-bottom: 4px solid #00798a;
-  color: #00798a;
+  border-bottom: 4px solid var(--color-dark-green);
+  color: var(--color-dark-green);
   font-size: 20px;
   font-weight: 500;
   line-height: 28px;
@@ -606,8 +611,8 @@
   max-width: 63px;
 }
 .filters select {
-  background-color: #f6f7f8;
-  padding: 16px;
+  background-color: var(--color-bg-gray);
+  padding: 1rem;
   border-radius: 40px;
   border: none;
   width: auto;
@@ -615,13 +620,13 @@
 .filteredEvents {
   display: flex;
   flex-direction: column;
-  gap: 38px;
+  gap: 2.375rem;
 }
 .eventByFilter {
-  border-top: 1px solid #d9d9d9;
+  border-top: 1px solid var(--color-light-gray);
   display: flex;
-  padding: 16px 0;
-  gap: 12px;
+  padding: 1rem 0;
+  gap: 0.75rem;
   position: relative;
 }
 .eventByFilterText {
@@ -634,20 +639,20 @@
   height: 90px;
 }
 .eventByFilterDate {
-  color: #7c6f50;
+  color: var(--color-braun);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
   letter-spacing: -0.35px;
 }
 .eventByFilterTitle {
-  color: #212121;
+  color: var(--color-dark);
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
 }
 .eventByFilterCategoryDistance {
-  color: #707070;
+  color: var(--color-gray);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
@@ -660,7 +665,7 @@
 .apiMap {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 .apiMapHeader > span {
   font-size: 12px;
@@ -676,25 +681,32 @@
   display: flex;
   width: 80%;
   overflow-x: scroll;
-  gap: 20px;
-  padding-bottom: 10px;
+  gap: 1.25rem;
+  padding-bottom: 0.625rem;
 }
-.onlineFilteredEvent {
+.onlineFilteredEvent,
+.onlineEvent {
   position: absolute;
-  top: 20px;
-  left: 5px;
-  background-color: #ffffff;
-  padding: 2px 8px;
+  top: 1.25rem;
+  left: 0.3125rem;
+  background-color: var(--color-white);
+  padding: 0.125rem 0.5rem;
   border-radius: 8px;
-  color: #707070;
-  font-size: 8px;
-  line-height: 10px;
+  color: var(--color-gray);
+  font-size: 10px;
+  line-height: 12px;
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 0.1875rem;
 }
 
-@media (max-width: 1300px) {
+@media screen and (min-width: 1040px) {
+  .onlineEvent {
+    position: absolute;
+    top: 10px;
+  }
+}
+@media screen and (max-width: 1300px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -707,9 +719,17 @@
     line-height: 24px;
   }
 }
-
-@media (max-width: 1040px) {
-  .gridHeader {
+@media screen and (max-width: 1040px) {
+  .gridHeader,
+  .grid,
+  .uncomingEventsHeader,
+  .topCategories,
+  .popularCities,
+  .howMeetupWorks,
+  .FriendshipsMeetup,
+  .footerContent,
+  .eventFilter,
+  .joinMeetup {
     width: 90%;
   }
   .eventLocation > h3,
@@ -731,13 +751,12 @@
   .grid {
     display: flex;
     flex-direction: column;
-    width: 90%;
     gap: 1.25rem;
   }
   .grid > div {
     display: flex;
     flex-direction: row;
-    border-top: 1px solid #d9d9d9;
+    border-top: 1px solid var(--color-light-gray);
     padding-top: 0.9375rem;
   }
   .textGridContent {
@@ -751,10 +770,10 @@
     margin-bottom: 0.125rem;
   }
   .gridTextContentDate {
-    color: #7c6f50;
+    color: var(--color-braun);
   }
   .eventStatusAttendees {
-    color: #707070;
+    color: var(--color-gray);
   }
   .grid > div > img {
     width: 9.9375rem;
@@ -772,9 +791,11 @@
   .joinMeetup {
     flex-direction: column;
     gap: 0.625rem;
-    width: 90%;
   }
-  .joinMeetUpText {
+  .joinMeetUpText,
+  .signupContainer,
+  .MeetupDescription,
+  .eventFilterContent {
     width: 100%;
   }
   .joinMeetUpText > button {
@@ -786,44 +807,22 @@
     margin: 0 auto;
   }
 
-  .uncomingEventsHeader {
-    width: 90%;
-  }
-
-  .signupContainer {
-    width: 100%;
-  }
   .signupButtonPic > img {
     max-width: 17.5rem;
     height: auto;
-  }
-
-  .topCategories {
-    width: 90%;
   }
 
   .citiesList > div > img {
     width: 9.5625rem;
     height: 9.5625rem;
   }
-  .popularCities {
-    width: 90%;
-  }
 
   .howMeetupWorksText {
     flex-direction: column;
   }
-  .howMeetupWorks {
-    width: 90%;
-  }
-  .MeetupDescription {
-    width: 100%;
-  }
 
-  .FriendshipsMeetup {
-    width: 90%;
-  }
-  .FriendshipsMeetupText p {
+  .FriendshipsMeetupText p,
+  .apiMap {
     display: none;
   }
   .FriendshipsMeetupArticles > div > p,
@@ -835,21 +834,13 @@
     font-size: 16px;
     line-height: 27px;
   }
-
-  .footerContent {
-    width: 90%;
-  }
-
-  .apiMap {
-    display: none;
-  }
-  .eventFilter {
-    width: 90%;
-  }
 }
-
 @media screen and (max-width: 800px) {
-  #searchByCity {
+  #searchByCity,
+  .links .storeLink,
+  .footInfo,
+  .onlineEvent .fa-video,
+  .onlineFilteredEvent .fa-video {
     display: none;
   }
   .searchContainer {
@@ -892,7 +883,7 @@
     font-weight: 400;
   }
   .gridTextContentDate {
-    color: #7c6f50;
+    color: var(--color-braun);
     font-size: 8px;
     line-height: 12px;
     font-weight: 500;
@@ -906,7 +897,7 @@
     font-size: 8px;
     line-height: 12px;
     font-weight: 400;
-    color: #707070;
+    color: var(--color-gray);
   }
   .grid > div > div {
     gap: 2px;
@@ -918,6 +909,7 @@
     gap: 1rem;
     align-items: center;
   }
+  /* меняет порядок визуального отображения элементов в одном контейнере flex или grid */
   .signupContainerText {
     width: 100%;
     margin-top: 0;
@@ -941,11 +933,7 @@
     top: 0;
   }
 
-  .categoriesList {
-    justify-content: center;
-    align-items: center;
-  }
-
+  .categoriesList,
   .citiesList {
     justify-content: center;
     align-items: center;
@@ -981,11 +969,6 @@
     width: 1.5625rem;
     height: 4.8125rem;
   }
-
-  .links .storeLink,
-  .footInfo {
-    display: none;
-  }
   .eventFilterText {
     margin-bottom: 18px;
   }
@@ -993,13 +976,7 @@
     font-size: 25px;
   }
 }
-
-@media (max-width: 400px) {
-  .joinMeetUpPic img {
-    width: 13.4375rem;
-  }
-}
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
   .seeAllBtn {
     display: none;
   }
@@ -1014,7 +991,7 @@
     font-weight: 400;
   }
   .eventByFilterDate {
-    color: #7c6f50;
+    color: var(--color-braun);
     font-size: 8px;
     line-height: 12px;
     font-weight: 500;
@@ -1023,5 +1000,10 @@
   .eventByFilter > img {
     width: 97px;
     height: 64px;
+  }
+}
+@media screen and (max-width: 400px) {
+  .joinMeetUpPic img {
+    width: 13.4375rem;
   }
 }

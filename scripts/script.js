@@ -76,7 +76,7 @@ const eventsStore = [
 ];
 
 const categoriesStore = [
-  { name: 'Travel and Outdoor', icon: '../assets/icons/travel_and_outdoor.svg.svg' },
+  { name: 'Travel and Outdoor', icon: '../assets/icons/travel_and_outdoor.svg' },
   { name: 'Social Activities', icon: '../assets/icons/social_activities.svg' },
   { name: 'Hobbies and Passions', icon: '../assets/icons/hobbies_and_passions.svg' },
   { name: 'Sports and Fitness', icon: '../assets/icons/sports_and_fitness.svg' },
@@ -113,11 +113,12 @@ function formatDate(date) {
 
 function renderEvents(event, parentContainer) {
   const div = document.createElement('div');
+  div.classList.add('AllEvent');
   div.innerHTML = `
-      <img src="../assets/images/Link.png" alt="eventPic" />
+      <img src="../assets/images/link.png" alt="eventPic" />
       ${
         event.type === 'online'
-          ? `<img class="onlineEvent" src="../assets/icons/typeEvent.svg" alt="typeEvent" />`
+          ? `<div class='onlineEvent'><i class="fa-solid fa-video" style="color: #707070;"></i><span>Online Event</span></div>`
           : ''
       }
       <div class='textGridContent'>
