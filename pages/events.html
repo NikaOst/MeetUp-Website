@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/6e51d6c25a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.23.0/maps/maps.css" />
+    <style>
+      #map {
+        width: 350px;
+        height: 285px;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logoSearchContainer">
+        <a href="/"> <img class="logo" src="../assets/icons/meetup_logo.svg" alt="logo" /></a>
+        <div class="searchContainer">
+          <input id="searchEvents" type="text" placeholder="Search events" />
+          <input id="searchByCity" type="text" value="Montain View, CA" />
+          <div class="searchIcon">
+            <i class="fa-solid fa-magnifying-glass" style="color: #ffffff"></i>
+          </div>
+        </div>
+      </div>
+      <div class="langSingupContainer">
+        <div class="changeLanguage">
+          <i class="fa-solid fa-earth-americas" style="color: #212121"></i>
+          <span>English</span>
+        </div>
+        <button class="login">Log in</button>
+        <button class="singup">Sing up</button>
+      </div>
+    </div>
+    <div class="contentFilter">
+      <div class="eventFilter">
+        <div class="eventFilterContent">
+          <div class="eventFilterText">
+            <h1>Events near New York, NY</h1>
+            <div>
+              <span class="spanEvents">Events</span>
+              <div class="filters">
+                <!-- выпадающие списки -->
+                <select class="typeFilter"></select>
+                <select class="distanceFilter"></select>
+                <select class="categoryFilter"></select>
+              </div>
+            </div>
+          </div>
+          <!-- events -->
+          <div class="filteredEvents"></div>
+        </div>
+        <!-- map TomTom -->
+        <div class="apiMap">
+          <div class="apiMapHeader">
+            <span>Find events near</span>
+            <h1>New York, NY</h1>
+          </div>
+          <div id="map"></div>
+          <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.23.0/maps/maps-web.min.js"></script>
+          <script src="../scripts/scriptMap.js"></script>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footerContent">
+        <div class="getStartedHeader">
+          <span>Create your own Meetup group.</span> <button>Get Started</button>
+        </div>
+        <div class="colums">
+          <div class="columOne">
+            <span class="head">Your Account</span>
+            <span>Sign up</span>
+            <span>Log in</span>
+            <span>Help</span>
+            <span>Become an Affiliate</span>
+          </div>
+          <div class="columTwo">
+            <span class="head">Discover</span>
+            <span>Groups</span>
+            <span>Calendar</span>
+            <span>Topics</span>
+            <span>Cities</span>
+            <span>Online Events</span>
+            <span>Local Guides</span>
+            <span>Make Friends</span>
+          </div>
+          <div class="columThree">
+            <span class="head">Meetup</span>
+            <span>About</span>
+            <span>Blog</span>
+            <span>Meetup Pro</span>
+            <span>Careers</span>
+            <span>Apps</span>
+            <span>Podcast</span>
+          </div>
+        </div>
+        <span class="followUs">Follow us</span>
+        <div class="links">
+          <div>
+            <img class="socialnetworks" src="../assets/icons/Facebook.svg" alt="Facebook" />
+            <img class="socialnetworks" src="../assets/icons/Twitter.svg" alt="Twitter" />
+            <img class="socialnetworks" src="../assets/icons/Youtube.svg" alt="Youtube" />
+            <img class="socialnetworks" src="../assets/icons/Insta.svg" alt="Insta" />
+            <img class="socialnetworks" src="../assets/icons/Tiktok.svg" alt="Tiktok" />
+          </div>
+          <div class="storeLink">
+            <img src="../assets/icons/download_en-US.svg" alt="googlePlayPic" />
+            <img src="../assets/icons/downloadApple_en-US.svg" alt="ApplestorePic" />
+          </div>
+        </div>
+        <div class="foot">
+          <span>© 2024 Meetup</span>
+          <span class="footInfo">Terms of Service</span>
+          <span class="footInfo">Privacy Policy</span>
+          <span class="footInfo">Do Not Sell or Share My Personal Data</span>
+          <span class="footInfo">Cookie Policy</span>
+          <span class="footInfo">Help</span>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="../scripts/filterEvents.js"></script>
+</html>
